@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        Challenges 
+        <!-- <a href="https://colab.research.google.com/drive/1BMSwn7u1_mVFTUlrKdVA6fLUJB0YmnB-?usp=sharing" target="_blank"
+            class="button">Open Template</a> -->
+    </p>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity:</h2>
+            <p style="font-size: 1.4rem;">
+                In this activity, you’ll modify the polygon maker to allow the user to choose a pen color and decide
+                whether to draw a polygon or a star. You’ll make the turtle draw the shape based on user input, and if
+                the input is invalid, your program will catch it and raise an error with a clear message.
+            </p>
+
+            <div style="display: flex;">
+                <!-- <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn2">Show Code</button>
+                    <img src="./images/Image_27.png" class="answer-img" id="answer-img2" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                </div> -->
+                <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <!-- Eye icon to be shown only after Output is visible -->
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/17.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 100%; display: none;">
+                </div>
+            </div>
+
+            <div>
+                <p style="font-size: 1.4rem;">
+                    <b>
+                        Step 1: Remove or comment out the existing line that sets the pen color (pen.color("green")).
+                    </b>
+                    <br> <br><img width="70%" src="./images/18.png" alt=""> <br><br>
+                </p>
+
+                <p style="font-size: 1.4rem;">
+                    <b>Step 2: Add a new input prompt inside the existing try block to ask the user for a pen color,
+                        then set the pen’s color using pen.color(color).</b>
+                    <br> <br><img width="70%" src="./images/19.png" alt=""> <br><br>
+                </p>
+
+                <p style="font-size: 1.4rem;">
+                    <b>Step 3: Add another input prompt inside the same try block to ask the user whether they want to
+                        draw a "polygon" or a "star". Use .strip().lower() to normalize the input.</b> <br><br>
+                    <img width="70%" src="./images/20.png" alt=""> <br><br>
+                </p>
+
+                <p>
+                    <b style="font-size: 1.4rem;">Step 4: Add a validation check inside the try block for the shape
+                        choice. If the input is not "polygon" or "star", raise a ValueError with the message "Invalid
+                        choice. Please enter 'polygon' or 'star'."</b> <br>
+                    <br><img width="70%" src="./images/21.png" alt=""> <br><br>
+
+                </p>
+
+                <p style="font-size: 1.4rem;">
+                    <b>Step 5: If the user chooses ‘polygon’</b> <br>
+                    Inside the try block check if the user chose 'polygon':
+                <ul style="font-size: 1.2rem;">
+                    <li> Ask how many sides the polygon should have.</li>
+                    <li> If the number is negative, raise an error saying sides can't be negative.</li>
+                    <li> Calculate the angle: 360 / sides</li>
+                    <li> Set loop count to the number of sides</li>
+                    <li> In the for loop in else, change variable sides to loop.</li>
+
+                </ul>
+                <img width="70%" src="./images/22.png" alt=""> <br><br>
+                </p>
+
+                <p style="font-size: 1.4rem;">
+                    <b>Step 6: If the user chooses ‘star’</b> <br>
+                    Inside the try block check if the user chose 'star':
+                <ul style="font-size: 1.2rem;">
+                    <li> Ask how many points the star should have.</li>
+                    <li> Use a fixed angle for drawing a simple star:</li>
+                    <li> angle = 180 - (180 / 5) (optional enhancement: compute based on points)</li>
+                    <li> Set loop count to the number of points</li>
+
+                </ul>
+                <img width="70%" src="./images/23.png" alt=""> <br><br>
+                </p>
+
+               
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Show Code Button
+            // const showCodeBtn = document.getElementById('show-answer-btn2');
+            // const codeImg = document.getElementById('answer-img2');
+
+            // Output Button
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            // codeImg.style.display = 'none';
+            outputImg.style.display = 'none';
+            eyeIcon.style.display = 'none'; // Start hidden
+
+            // showCodeBtn.addEventListener('click', function () {
+            //     if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+            //         codeImg.style.display = 'block';
+            //         this.textContent = 'Hide Code';
+            //     } else {
+            //         codeImg.style.display = 'none';
+            //         this.textContent = 'Show Code';
+            //     }
+            // });
+
+            showOutputBtn.addEventListener('click', function () {
+                if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                    outputImg.style.display = 'block';
+                    eyeIcon.style.display = 'inline'; // Show the eye icon
+                    this.textContent = 'Hide Output';
+                } else {
+                    outputImg.style.display = 'none';
+                    eyeIcon.style.display = 'none'; // Hide the eye icon
+                    this.textContent = 'Output';
+                }
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            eyeIcon.addEventListener('click', function () {
+                modal.style.display = 'block';
+                modalImg.src = './images/17.gif';
+            });
+
+            closeModal.addEventListener('click', function () {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
